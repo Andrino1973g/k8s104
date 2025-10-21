@@ -1,0 +1,15 @@
+# If you dont specify a security context, the processes running using a UID of 0, which is root.
+# You need to run your applications /pods as a least privileged user. So we use runAsUser / runAsGroup.
+# apt-get update && apt-get install procps - for a bash cli, then ps -ef to list the processes running.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-context
+spec:
+  securityContext:
+      runAsUser: 1000
+      runAsGroup: 3000
+  containers:
+  - name: sec-ctx-demo
+    image: busybox
+    command: [ "sh", "-c", "sleep 1h" ]

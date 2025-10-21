@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: wema-node-affinity-preferred
+spec:
+  affinity:
+    nodeAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 1
+          preference:
+            matchExpressions:
+              - key: speed
+                operator: In
+                values:
+                  - fast
+                  - slow
+  containers:
+    - name: wema-affinity-prefferd
+      image: nginx

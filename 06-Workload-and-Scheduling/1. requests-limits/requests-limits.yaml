@@ -1,0 +1,18 @@
+# Best Effort: No requests, No limits
+# Burstable : requests < limits
+# Guaranteed: requests = limits
+apiVersion: v1
+kind: Pod
+metadata:
+  name: wema-pod
+spec:
+  containers:
+  - name: wema-container
+    image: nginx
+    resources:
+      requests:
+        memory: "64Mi"
+        cpu: "0.5"
+      limits:
+        memory: "64Mi"
+        cpu: "0.5"

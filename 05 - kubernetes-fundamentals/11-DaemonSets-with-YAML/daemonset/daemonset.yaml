@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: wema-daemonset
+spec:
+  selector:
+    matchLabels:
+      name: wema-pods
+  template:
+    metadata:
+      labels:
+        name: wema-pods
+    spec:
+      containers:
+      - name: wema-pods
+        image: nginx

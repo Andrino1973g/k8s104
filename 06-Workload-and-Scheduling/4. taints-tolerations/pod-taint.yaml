@@ -1,0 +1,20 @@
+# kubectl taint nodes <kubeadm-worker-01> key=value:NoSchedule
+# kubectl taint nodes <kubeadm-worker-01> key=value:NoExecute
+# kubectl taint nodes <kubeadm-worker-01> key=value:PreferNoSchedule
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx1
+  labels:
+      env: test
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    imagePullPolicy: IfNotPresent
+  tolerations:
+  - key: "key"
+    operator: "Equal"
+    value: value
+    effect: "NoExecute"

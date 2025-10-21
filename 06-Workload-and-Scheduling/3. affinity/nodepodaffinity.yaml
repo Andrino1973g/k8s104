@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-kubernetes-second
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-kubernetes-second
+  template:
+    metadata:
+      labels:
+        app: hello-kubernetes-second
+    spec:
+     affinity:
+       #podAffinity:
+       # requiredDuringSchedulingIgnoredDuringExecution:
+       # - labelSelector:
+         #   matchExpressions:
+          #  - key: app
+           #   operator: In
+           #   values:
+           #   - hello-kubernetes-second
+         # topologyKey: "kubernetes.io/hostname" # same place---same server, az, region etc
+       podAntiAffinity:
+                requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchExpressions:
+                    - key: app
+                      operator: In
+                      values:
+                      -  hello-kubernetes-second
+                  topologyKey: "kubernetes.io/hostname"
+     containers:
+     - name: with-pod-anti-affinity
+       image: nginx

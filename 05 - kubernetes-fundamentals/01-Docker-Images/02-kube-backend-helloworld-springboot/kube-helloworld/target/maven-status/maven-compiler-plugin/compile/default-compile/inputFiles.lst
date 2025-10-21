@@ -1,0 +1,3 @@
+/Users/Ken/Desktop/WEMA/WemaDevOps/9. Kubernetes/k8s-lessons/k8s/05 - kubernetes-fundamentals/01-Docker-Images/02-kube-backend-helloworld-springboot/kube-helloworld/src/main/java/com/wemadevops/helloworld/HelloworldApplication.java
+/Users/Ken/Desktop/WEMA/WemaDevOps/9. Kubernetes/k8s-lessons/k8s/05 - kubernetes-fundamentals/01-Docker-Images/02-kube-backend-helloworld-springboot/kube-helloworld/src/main/java/com/wemadevops/helloworld/HelloWorldController.java
+/Users/Ken/Desktop/WEMA/WemaDevOps/9. Kubernetes/k8s-lessons/k8s/05 - kubernetes-fundamentals/01-Docker-Images/02-kube-backend-helloworld-springboot/kube-helloworld/src/main/java/com/wemadevops/helloworld/serverinfo/ServerInformationService.java

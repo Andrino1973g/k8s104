@@ -1,0 +1,19 @@
+# siege.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: siege
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: siege
+  template:
+    metadata:
+      labels:
+        app: siege
+    spec:
+      containers:
+      - name: siege
+        image: dockersec/siege
+        command: ["siege", "-c", "40", "-t", "1M", "http://10.108.96.167:3000/"]

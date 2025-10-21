@@ -1,0 +1,75 @@
+# YAML Basics
+
+**Step-01: Comments & Key Value Pairs**
+- Space after colon is mandatory to differentiate key and value
+```yml
+# Defining simple key value pairs
+name: mark
+age: 30
+city: Washington
+```
+
+**Step-02: Dictionary / Map**
+- Set of properties grouped together after an item
+- Equal amount of blank space required for all the items under a dictionary
+```yml
+person:
+  name: mark
+  age: 30
+  city: Washington
+```
+
+**Step-03: Array / Lists**
+- Dash indicates an element of an array
+```yml
+person: # Dictionary
+  name: mark
+  age: 30
+  city: Washington
+  hobbies: # List  
+    - cycling
+    - reading
+  hobbies: [cycling, cooking]   # List with a different notation  
+```  
+
+**Step-04: Multiple Lists**
+- Dash indicates an element of an array
+```yml
+person: # Dictionary
+  name: mark
+  age: 30
+  city: Washington
+  hobbies: # List  
+    - cycling
+    - reading
+  hobbies: [cycling, cooking]   # List with a different notation  
+  friends: # 
+    - name: kevin
+      age: 22
+    - name: nelson
+      age: 25            
+```  
+
+
+**Step-05: Sample Pod Template for Reference**
+```yml
+apiVersion: v1 # String
+kind: Pod  # String
+metadata: # Dictionary
+  name: myapp-pod
+  labels: # Dictionary 
+    app: myapp         
+spec:
+  containers: # List
+    - name: myapp
+      image: wemadevops/kubenginx:1.0.0
+      ports:
+        - containerPort: 80
+          protocol: "TCP"
+        - containerPort: 81
+          protocol: "TCP"
+```
+
+
+
+

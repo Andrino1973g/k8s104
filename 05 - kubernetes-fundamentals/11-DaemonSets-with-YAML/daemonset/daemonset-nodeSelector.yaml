@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: nginx
+  name: nginx-daemonset
+spec:
+  selector:
+    matchLabels:
+      name: nginx-pod
+  template:
+    metadata:
+      labels:
+        name: nginx-pod
+    spec:
+      containers:
+      - image: nginx:latest
+        name: nginx-container
+        ports:
+        - containerPort: 80
+      nodeSelector:
+        disktype: ssd
